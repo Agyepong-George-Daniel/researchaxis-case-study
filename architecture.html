@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ResearchAxis - System Architecture &amp; Flow</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #fafafa; color: #222; margin: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { color: #666; margin: 0 0 16px; }
+  .wrap { max-width: 1520px; }
+  svg { width: 100%; height: auto; background: #fff; border: 1px solid #ddd; border-radius: 8px; }
+  .legend { margin-top: 14px; font-size: 13px; }
+  .legend table { border-collapse: collapse; }
+  .legend td { border: 1px solid #ccc; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ResearchAxis â€” System Architecture &amp; Flow</h1>
+<p class="sub">Everything from VS Code on a laptop to the live website â€” and how each piece connects. (2026-12-08)</p>
+
+<svg viewBox="0 0 1500 930" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <style>
+    .zone  { fill-opacity: 0.55; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 10; }
+    .zlab  { font-size: 14px; font-weight: 700; }
+    .node  { fill: #ffffff; stroke: #8a8a8a; stroke-width: 1.2; rx: 7; }
+    .t     { font-size: 12.5px; font-weight: 600; }
+    .d     { font-size: 10.5px; fill: #555; }
+    .edge  { fill: none; stroke: #555; stroke-width: 1.4; marker-end: url(#arr); }
+    .elab  { font-size: 10px; fill: #444; }
+    .step  { fill: #fff; stroke: #9a86c8; rx: 5; }
+  </style>
+
+  <!-- ZONES -->
+  <rect class="zone" x="20"   y="20"  width="280" height="680" fill="#FFF3DC" stroke="#D29A22"/>
+  <text class="zlab" x="34" y="44" fill="#9a6b00">&#128187; LOCAL MACHINES (VS Code)</text>
+  <rect class="zone" x="340"  y="20"  width="320" height="880" fill="#EFE6FB" stroke="#7E57C2"/>
+  <text class="zlab" x="354" y="44" fill="#5e35a1">&#128025; GITHUB - org "ResearchAxis"</text>
+  <rect class="zone" x="710"  y="20"  width="570" height="120" fill="#E0F5EA" stroke="#2E9E62"/>
+  <text class="zlab" x="724" y="44" fill="#1d7a47">&#127757; INTERNET / DOMAIN</text>
+  <rect class="zone" x="710"  y="160" width="570" height="700" fill="#E3EEFD" stroke="#3B77C9"/>
+  <text class="zlab" x="724" y="184" fill="#2a5da5">&#9729;&#65039; MICROSOFT AZURE</text>
+  <rect class="zone" x="1300" y="160" width="180" height="460" fill="#FDE8EC" stroke="#C94F6D"/>
+  <text class="zlab" x="1310" y="184" fill="#a53652">&#128268; EXTERNAL</text>
+
+  <!-- LOCAL nodes -->
+  <rect class="node" x="40" y="60" width="250" height="100"/>
+  <text class="t" x="52" y="80">&#128081; Owner (you)</text>
+  <text class="d" x="52" y="96">VS Code + Copilot, git, gh, az CLI</text>
+  <text class="d" x="52" y="110">Reviews &amp; merges PRs, releases,</text>
+  <text class="d" x="52" y="124">export approvals, Azure Portal,</text>
+  <text class="d" x="52" y="138">secrets &amp; people management</text>
+
+  <rect class="node" x="40" y="170" width="250" height="80"/>
+  <text class="t" x="52" y="190">Frontend developer</text>
+  <text class="d" x="52" y="206">VS Code - Angular 22 workspace</text>
+  <text class="d" x="52" y="220">ng serve - npm test</text>
+
+  <rect class="node" x="40" y="290" width="250" height="80"/>
+  <text class="t" x="52" y="310">Database engineer</text>
+  <text class="d" x="52" y="326">VS Code / mysql client</text>
+  <text class="d" x="52" y="340">schema design, data preparation</text>
+
+  <rect class="node" x="40" y="410" width="250" height="90"/>
+  <text class="t" x="52" y="430">Backend developer</text>
+  <text class="d" x="52" y="446">VS Code - Django 6.1, Python 3.14</text>
+  <text class="d" x="52" y="460">runserver - manage.py test</text>
+
+  <rect class="node" x="40" y="560" width="250" height="90"/>
+  <text class="t" x="52" y="580">&#128051; Database C (local)</text>
+  <text class="d" x="52" y="596">Docker MySQL, synthetic data only</text>
+  <text class="d" x="52" y="610">disposable, per developer</text>
+  <text class="d" x="52" y="624">(launcher: researchaxis-database repo)</text>
+
+  <!-- GITHUB nodes -->
+  <rect class="node" x="360" y="60" width="280" height="70"/>
+  <text class="t" x="372" y="80">researchaxis-release</text>
+  <text class="d" x="372" y="96">owner-only: PROJECT_PROGRESS,</text>
+  <text class="d" x="372" y="110">TEAM_HANDBOOK, OWNER_OPERATIONS</text>
+
+  <rect class="node" x="360" y="160" width="280" height="80"/>
+  <text class="t" x="372" y="180">researchaxis-frontend</text>
+  <text class="d" x="372" y="196">4 Angular apps + shared lib</text>
+  <text class="d" x="372" y="210">team: frontend-developers (write)</text>
+  <text class="d" x="372" y="224">main = PR only</text>
+
+  <rect class="node" x="360" y="270" width="280" height="80"/>
+  <text class="t" x="372" y="290">researchaxis-database</text>
+  <text class="d" x="372" y="306">local-C launcher + ONBOARDING</text>
+  <text class="d" x="372" y="320">team: database-team (write)</text>
+
+  <rect class="node" x="360" y="380" width="280" height="110"/>
+  <text class="t" x="372" y="400">researchaxis-backend</text>
+  <text class="d" x="372" y="416">Django app + Dockerfile + deploy.yml</text>
+  <text class="d" x="372" y="430">branches: feature &#8594; staging &#8594; main</text>
+  <text class="d" x="372" y="444">team: backend-developers (write)</text>
+  <text class="d" x="372" y="458">staging push = staging deploy</text>
+  <text class="d" x="372" y="472">main merge = production deploy</text>
+
+  <rect class="node" x="360" y="530" width="280" height="340" fill="#F6F1FD"/>
+  <text class="t" x="372" y="550">&#9881;&#65039; GitHub Actions (deploy.yml)</text>
+  <rect class="step" x="372" y="562" width="256" height="38"/>
+  <text class="d" x="382" y="578">1. Django tests (SQLite, CI env)</text>
+  <rect class="step" x="372" y="610" width="256" height="38"/>
+  <text class="d" x="382" y="626">2. Checkout frontend + build 4 Angular</text>
+  <text class="d" x="382" y="640">   apps (Node 22) into backend image</text>
+  <rect class="step" x="372" y="658" width="256" height="38"/>
+  <text class="d" x="382" y="674">3. Docker build (python:3.14-slim,</text>
+  <text class="d" x="382" y="688">   gunicorn, non-root user)</text>
+  <rect class="step" x="372" y="706" width="256" height="38"/>
+  <text class="d" x="382" y="722">4. Push image to ACR (SHA + latest)</text>
+  <rect class="step" x="372" y="754" width="256" height="38"/>
+  <text class="d" x="382" y="770">5. Deploy - staging&#8594;stg app,</text>
+  <text class="d" x="382" y="784">   main&#8594;production app</text>
+  <rect class="step" x="372" y="802" width="256" height="38"/>
+  <text class="d" x="382" y="818">6. Trivy security scan (results in log)</text>
+
+  <!-- INTERNET nodes -->
+  <rect class="node" x="730" y="55" width="220" height="60"/>
+  <text class="t" x="742" y="75">&#127757; Visitors (browsers)</text>
+  <text class="d" x="742" y="91">HTTPS only</text>
+  <rect class="node" x="1010" y="55" width="240" height="60"/>
+  <text class="t" x="1022" y="75">GoDaddy DNS - researchaxis.org</text>
+  <text class="d" x="1022" y="91">A + CNAMEs + SSL (free managed certs)</text>
+
+  <!-- AZURE left column -->
+  <rect class="node" x="730" y="200" width="220" height="80"/>
+  <text class="t" x="742" y="220">&#128230; Container Registry</text>
+  <text class="d" x="742" y="236">private registry (ACR)</text>
+  <text class="d" x="742" y="250">every image, tagged by commit</text>
+
+  <rect class="node" x="730" y="320" width="220" height="70"/>
+  <text class="t" x="742" y="340">&#128190; Media storage</text>
+  <text class="d" x="742" y="356">private blob / "media" container</text>
+  <text class="d" x="742" y="370">apps use managed identity</text>
+
+  <rect class="node" x="730" y="470" width="220" height="90"/>
+  <text class="t" x="742" y="490">&#128225; Monitoring</text>
+  <text class="d" x="742" y="506">App Insights + Log Analytics</text>
+  <text class="d" x="742" y="520">pings /health/ every 5 min x3 regions</text>
+  <text class="d" x="742" y="534">alerts: site down, 5xx spike</text>
+
+  <rect class="node" x="730" y="600" width="220" height="80"/>
+  <text class="t" x="742" y="620">&#128421;&#65039; Team/Admin VM</text>
+  <text class="d" x="742" y="636">private ops VM</text>
+  <text class="d" x="742" y="650">mysql client - stop when unused</text>
+
+  <text class="d" x="730" y="840">&#128451;&#65039; legacy predecessor system: fully isolated, untouched</text>
+
+  <!-- AZURE right column -->
+  <rect class="node" x="1010" y="200" width="230" height="120"/>
+  <text class="t" x="1022" y="220">&#128994; PRODUCTION app</text>
+  <text class="d" x="1022" y="236">app-prod (container)</text>
+  <text class="d" x="1022" y="250">Docker: Django + built Angular</text>
+  <text class="d" x="1022" y="264">DJANGO_ENV=production</text>
+  <text class="d" x="1022" y="278">RUN_MIGRATIONS=false</text>
+  <text class="d" x="1022" y="292">DB account: data-only (no DDL)</text>
+  <text class="d" x="1022" y="306">VNet-integrated (private subnet)</text>
+
+  <rect class="node" x="1010" y="360" width="230" height="100"/>
+  <text class="t" x="1022" y="380">&#128309; STAGING app</text>
+  <text class="d" x="1022" y="396">app-staging (container)</text>
+  <text class="d" x="1022" y="410">same image, staging settings</text>
+  <text class="d" x="1022" y="424">migrations auto-apply on start</text>
+  <text class="d" x="1022" y="438">DB account: sandbox role</text>
+
+  <rect class="node" x="1010" y="500" width="230" height="90"/>
+  <text class="t" x="1022" y="520">&#128274; Database A (production)</text>
+  <text class="d" x="1022" y="536">Azure MySQL Flexible 8.4</text>
+  <text class="d" x="1022" y="550">private VNet - humans: none</text>
+  <text class="d" x="1022" y="564">schema changes: owner releases only</text>
+
+  <rect class="node" x="1010" y="620" width="230" height="90"/>
+  <text class="t" x="1022" y="640">&#129514; Database B (sandbox)</text>
+  <text class="d" x="1022" y="656">Azure MySQL Flexible 8.4</text>
+  <text class="d" x="1022" y="670">private VNet - also backs staging</text>
+  <text class="d" x="1022" y="684">roles: reader / engineer / lead</text>
+
+  <!-- EXTERNAL nodes -->
+  <rect class="node" x="1310" y="200" width="160" height="70"/>
+  <text class="t" x="1320" y="220">&#9993;&#65039; Brevo</text>
+  <text class="d" x="1320" y="236">SMTP email from</text>
+  <text class="d" x="1320" y="250">no-reply@researchaxis.org</text>
+  <rect class="node" x="1310" y="300" width="160" height="70"/>
+  <text class="t" x="1320" y="320">&#128179; Stripe</text>
+  <text class="d" x="1320" y="336">live keys: production</text>
+  <text class="d" x="1320" y="350">test keys: staging</text>
+  <rect class="node" x="1310" y="400" width="160" height="70"/>
+  <text class="t" x="1320" y="420">&#128231; Alert emails</text>
+  <text class="d" x="1320" y="436">george@researchaxis.org</text>
+  <text class="d" x="1320" y="450">(site down / errors)</text>
+
+  <!-- EDGES -->
+  <!-- local -> github -->
+  <path class="edge" d="M290,95 H360"/><text class="elab" x="300" y="90">docs</text>
+  <path class="edge" d="M290,140 H315 V400 H360"/><text class="elab" x="296" y="390">reviews &amp; merges all PRs</text>
+  <path class="edge" d="M290,210 H360 V200"/><text class="elab" x="300" y="205">git push / PR</text>
+  <path class="edge" d="M290,315 H360 V310"/><text class="elab" x="300" y="310">PRs / docs</text>
+  <path class="edge" d="M290,345 H325 V420 H360"/><text class="elab" x="296" y="440">schema &amp; migration PRs</text>
+  <path class="edge" d="M290,450 H360"/><text class="elab" x="300" y="445">git push / PR</text>
+  <path class="edge" d="M165,500 V560"/><text class="elab" x="172" y="535">dev &amp; tests against</text>
+  <!-- github internal -->
+  <path class="edge" d="M500,490 V530"/><text class="elab" x="508" y="515">push triggers CI</text>
+  <path class="edge" d="M640,200 H670 V585 H628"/><text class="elab" x="676" y="400" transform="rotate(90 676 400)">frontend checked out fresh each build</text>
+  <!-- pipeline -> ACR -->
+  <path class="edge" d="M640,725 H685 V240 H730"/><text class="elab" x="692" y="480" transform="rotate(90 692 480)">pushes Docker image</text>
+  <!-- internet -->
+  <path class="edge" d="M950,85 H1010"/>
+  <path class="edge" d="M1125,115 V200"/><text class="elab" x="1133" y="165">researchaxis.org</text>
+  <path class="edge" d="M1250,100 H1262 V410 H1240"/><text class="elab" x="1247" y="250" transform="rotate(90 1247 250)">staging.researchaxis.org</text>
+  <!-- ACR -> apps -->
+  <path class="edge" d="M950,230 H1010"/><text class="elab" x="958" y="225">image pull</text>
+  <path class="edge" d="M950,262 H968 V385 H1010"/><text class="elab" x="974" y="382">pull</text>
+  <!-- apps -> storage / monitoring -->
+  <path class="edge" d="M1010,310 H976 V355 H950"/><text class="elab" x="957" y="308">media files</text>
+  <path class="edge" d="M1010,450 H940 V470"/><text class="elab" x="946" y="448">telemetry (both apps)</text>
+  <!-- apps -> databases -->
+  <path class="edge" d="M1240,290 H1252 V530 H1240"/><text class="elab" x="1258" y="420" transform="rotate(90 1258 420)">private SQL over VNet peering (SSL)</text>
+  <path class="edge" d="M1010,430 H992 V660 H1010"/><text class="elab" x="986" y="560" transform="rotate(90 986 560)">sandbox DB</text>
+  <!-- VM -> databases -->
+  <path class="edge" d="M950,620 H976 V560 H1010"/><text class="elab" x="954" y="610">dbadmin only</text>
+  <path class="edge" d="M950,655 H1010 V650"/><text class="elab" x="956" y="672">team roles</text>
+  <!-- apps -> external -->
+  <path class="edge" d="M1240,255 H1278 V235 H1310"/><text class="elab" x="1248" y="248">emails</text>
+  <path class="edge" d="M1278,255 V335 H1310"/><text class="elab" x="1282" y="330">payments</text>
+  <!-- monitoring -> alert email -->
+  <path class="edge" d="M950,500 H970 V478 H1288 V435 H1310"/><text class="elab" x="1090" y="474">alert: down / 5xx spike</text>
+</svg>
+
+<div class="legend">
+<table>
+  <tr><td><b>Code flow</b></td><td>developer (VS Code) &#8594; git push &#8594; PR + review &#8594; <b>staging</b> branch &#8594; CI builds &amp; deploys staging site &#8594; verify &#8594; promotion PR to <b>main</b> &#8594; production</td></tr>
+  <tr><td><b>Schema flow</b></td><td>local Database C &#8594; migration PR (backend + database review) &#8594; auto-applies to B with staging deploy &#8594; owner-run release applies to A (backup first)</td></tr>
+  <tr><td><b>Data out</b></td><td>request &#8594; owner approves &#8594; database team prepares Excel/CSV from B (never A) &#8594; logged &#8594; delivered</td></tr>
+  <tr><td><b>Data in</b></td><td>A &#8594; owner-approved, minimized/de-identified export &#8594; B only</td></tr>
+  <tr><td><b>Who approves</b></td><td>owner merges to main (production releases), approves schema releases to A, all data exports, all access grants</td></tr>
+</table>
+</div>
+</div>
+</body>
+</html>
+
